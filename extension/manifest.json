@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "إملاء صوتي - Voice Typing",
+  "version": "1.0.0",
+  "homepage_url": "https://github.com/mayyasbanat3-sudo/VoiceTyping",
+  "description": "حوّل كلامك إلى نص مباشرة في أي موقع، بالعربي مع الكلمات الإنجليزية والأرقام والفواصل.",
+  "permissions": ["storage", "offscreen", "scripting", "activeTab"],
+  "host_permissions": ["https://api.groq.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "إملاء صوتي (Alt+Shift+D)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "homepage_url": "https://github.com/mayyasbanat3-sudo/VoiceTyping",
+  "description": "تشغيل / إيقاف الإملاء الصوتي"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}

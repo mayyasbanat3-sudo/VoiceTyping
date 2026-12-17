@@ -1,0 +1,10 @@
+# OS / editors
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Release builds
+dist/
+*.zip

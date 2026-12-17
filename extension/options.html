@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إعدادات الإملاء الصوتي</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>الإملاء الصوتي</h1>
+      <p class="muted">اضغط الأيقونة أو <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> في أي موقع، تكلّم، ثم اضغطها مرة أخرى للإيقاف.</p>
+    </div>
+  </header>
+
+  <section id="welcome" class="card highlight" hidden>
+    <h2>خطوتان للبدء</h2>
+    <ol>
+      <li>اسمح للإضافة باستخدام الميكروفون (الزر في الأسفل).</li>
+      <li>أنشئ مفتاح Groq المجاني والصقه في الأسفل، ثم اضغط «حفظ».</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>١. الميكروفون</h2>
+    <p class="muted">مرة واحدة فقط: تسمح للإضافة بالميكروفون، فتعمل في كل المواقع دون أن تسألك كل مرة.</p>
+    <button id="micBtn" class="btn">السماح بالميكروفون</button>
+    <span id="micStatus" class="status"></span>
+  </section>
+
+  <section class="card">
+    <h2>٢. محرك التحويل</h2>
+    <label class="radio">
+      <input type="radio" name="engine" value="groq">
+      <span><b>محرك Groq (موصى به، مجاني)</b><br>
+      <span class="muted">أفضل جودة: يكتب الكلمات الإنجليزية بالإنجليزي، والأرقام، والفواصل تلقائياً. يظهر النص بعد كل جملة.</span></span>
+    </label>
+    <label class="radio">
+      <input type="radio" name="engine" value="chrome">
+      <span><b>محرك كروم المدمج (مجاني، بدون مفتاح)</b><br>
+      <span class="muted">أضعف في الخلط بين العربي والإنجليزي. قل «فاصلة»، «نقطة»، «علامة استفهام»، «سطر جديد» للترقيم. يطلب إذن الميكروفون في كل موقع.</span></span>
+    </label>
+  </section>
+
+  <section class="card" id="groqBox">
+    <h2>إعدادات Groq</h2>
+    <label class="field">
+      <span>مفتاح API</span>
+      <input id="apiKey" type="password" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+    </label>
+    <p class="muted">احصل عليه مجاناً: سجّل في
+      <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>
+      ← Create API Key ← انسخه هنا. لا يحتاج بطاقة بنكية. المفتاح يُحفظ في جهازك فقط.</p>
+
+    <div class="row">
+      <label class="field">
+        <span>الوضع</span>
+        <select id="model">
+          <option value="whisper-large-v3">دقة عالية</option>
+          <option value="whisper-large-v3-turbo">سرعة عالية</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>اللغة الأساسية</span>
+        <select id="language">
+          <option value="ar">العربية (مع كلمات إنجليزية)</option>
+          <option value="auto">تلقائي</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>انتظار الصمت قبل الكتابة</span>
+        <select id="silenceMs">
+          <option value="600">0.6 ثانية (أسرع)</option>
+          <option value="800">0.8 ثانية</option>
+          <option value="1200">1.2 ثانية</option>
+          <option value="1800">1.8 ثانية (لمن يتوقف كثيراً أثناء التفكير)</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="field">
+      <span>مثال على أسلوب كتابتك</span>
+      <textarea id="stylePrompt" rows="4"></textarea>
+    </label>
+    <p class="muted">اكتب هنا جملاً بالأسلوب الذي تريده وأسماء المنتجات والماركات التي تذكرها كثيراً. المحرك يقلّد طريقة الكتابة ويتعرّف على هذه الأسماء بشكل أفضل.</p>
+  </section>
+
+  <section class="card" id="chromeBox">
+    <h2>إعدادات محرك كروم</h2>
+    <label class="field">
+      <span>اللهجة</span>
+      <select id="chromeLang">
+        <option value="ar-SA">العربية — السعودية</option>
+        <option value="ar-AE">العربية — الإمارات</option>
+        <option value="ar-KW">العربية — الكويت</option>
+        <option value="ar-QA">العربية — قطر</option>
+        <option value="ar-BH">العربية — البحرين</option>
+        <option value="ar-OM">العربية — عُمان</option>
+        <option value="ar-IQ">العربية — العراق</option>
+        <option value="ar-JO">العربية — الأردن</option>
+        <option value="ar-LB">العربية — لبنان</option>
+        <option value="ar-EG">العربية — مصر</option>
+        <option value="ar-MA">العربية — المغرب</option>
+        <option value="en-US">English (US)</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>اختصار لوحة المفاتيح</h2>
+    <p class="muted">الافتراضي <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>. لتغييره:</p>
+    <button id="shortcutBtn" class="btn secondary">تغيير الاختصار</button>
+  </section>
+
+  <div class="actions">
+    <button id="saveBtn" class="btn primary">حفظ</button>
+    <span id="saveStatus" class="status"></span>
+  </div>
+</main>
+<script src="defaults.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
